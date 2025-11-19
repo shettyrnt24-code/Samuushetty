@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorry Samuu ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #5a3e36;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 700px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 50px 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            margin: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            z-index: -1;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            color: #d63384;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .message {
+            font-size: 1.9rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: #5a3e36;
+            font-weight: 500;
+            padding: 0 10px;
+        }
+
+        .crying-emoji {
+            font-size: 3rem;
+            display: inline-block;
+            margin: 0 10px;
+            animation: wobble 2.5s infinite ease-in-out;
+            filter: drop-shadow(0 0 5px rgba(0,0,0,0.1));
+        }
+
+        .signature {
+            margin-top: 35px;
+            font-style: italic;
+            color: #8b5e3c;
+            font-size: 1.4rem;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Falling hearts container */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            color: #e91e63;
+            animation: fall linear forwards;
+            text-shadow: 0 0 8px rgba(233, 30, 99, 0.6);
+            opacity: 0.9;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes wobble {
+            0%, 100% { transform: translateX(0) rotate(0) scale(1); }
+            25% { transform: translateX(-8px) rotate(-8deg) scale(1.1); }
+            50% { transform: translateX(0) rotate(0) scale(1.2); }
+            75% { transform: translateX(8px) rotate(8deg) scale(1.1); }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .message {
+                font-size: 1.6rem;
+            }
+            
+            .container {
+                padding: 40px 25px;
+            }
+            
+            .crying-emoji {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .message {
+                font-size: 1.4rem;
+            }
+            
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .crying-emoji {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <h1>Sorry Samuu</h1>
+        <div class="message">
+            kyunki naakhun lgaa <span class="crying-emoji">😭</span>
+        </div>
+        <div class="signature">- With love and apologies</div>
+    </div>
+
+    <script>
+        // Create falling hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            
+            // Random position
+            const left = Math.random() * 100;
+            heart.style.left = `${left}vw`;
+            
+            // Random size
+            const size = Math.random() * 25 + 20;
+            heart.style.fontSize = `${size}px`;
+            
+            // Random animation duration
+            const duration = Math.random() * 6 + 4;
+            heart.style.animationDuration = `${duration}s`;
+            
+            // Random delay
+            const delay = Math.random() * 5;
+            heart.style.animationDelay = `${delay}s`;
+            
+            // Random rotation
+            const rotation = Math.random() * 360;
+            heart.style.transform = `rotate(${rotation}deg)`;
+            
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            // Remove heart after animation completes
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, (duration + delay) * 1000);
+        }
+        
+        // Create hearts at intervals
+        setInterval(createHeart, 250);
+        
+        // Create initial hearts
+        for (let i = 0; i < 25; i++) {
+            setTimeout(createHeart, i * 120);
+        }
+    </script>
+</body>
+</html>
